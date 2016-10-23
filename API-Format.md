@@ -1,8 +1,8 @@
+FORMAT: 1A
+
 # NullHypothesis API Format
 
-Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
-
-## User System [/auth]
+## User System [/users]
 
 ### Email Registraion [POST]
 
@@ -11,41 +11,47 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
         {
             "email": "chairman@example.com",
             "password": "hahaha",
-            "password_confirmation": "hahaha"
+            "passwordConfirmation": "hahaha",
+            "name": "Haha",
+            "description": "chairman"
         }
-        
+
 + Response 200 (application/json)
 
         {
-            "id": 1,
-            "email": "chairman@example.com"
+            "id": 830138775,
+            "email": "chairman@example.com",
+            "name": "Haha",
+            "description": "chairman"
         }
-        
-### Sign-in [POST /auth/sign_in]
+
+### Sign-in [POST /users/token]
 
 + Request
 
         {
-            "email": "chairman@example.com",
+            "email": "john@example.com",
             "password": "hahaha"
         }
-        
+
 + Response 200 (application/json)
 
-    + Headers
+        {
+            "id": 830138774,
+            "email": "john@example.com",
+            "name": "John",
+            "description": null,
+            "token": "4ffa44b1-cd47-416c-b6f4-43f1c89df950"
+        }
 
-          Content-Type: application/json
+### Sign-out [DELETE /users/token]
 
-          access-token: XXXX
++ Request
+  + Header
 
-          client: YYYYYYY
+        Authorization: Token token="7409b75d-12ec-4bc0-9a2a-4d85d55a8ebe", email="john@example.com"
 
-    + Body
-
-            {
-                "id": 1,
-                "email": "chairman@example.com",
-            }
++ Response 200
 
 ## Course Collection [/courses]
 
@@ -60,14 +66,24 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
 
         [
             {
-                "id": 1,
+                "id": 322908186,
                 "name": "Software Engineering",
-                "courseId": "COMP130112.01"
+                "courseId": "COMP130112.01",
                 "description": "Some texts",
-                "createdAt": "2016-08-05T08:40:51.620Z",
-                "updatedAt": "2016-08-05T08:40:51.620Z",
-                "teacherId": 1,
-                "courseTagIds": [1, 2]
+                "createdAt": "2016-10-23T08:54:21.882Z",
+                "updatedAt": "2016-10-23T08:54:21.882Z",
+                "teacherId": 552552408,
+                "courseTagIds": []
+            },
+            {
+                "id": 711114059,
+                "name": "Compiler",
+                "courseId": "COMP130114.01",
+                "description": "Some texts",
+                "createdAt": "2016-10-23T08:54:21.882Z",
+                "updatedAt": "2016-10-23T08:54:21.882Z",
+                "teacherId": 972387844,
+                "courseTagIds": []
             }
         ]
 
@@ -80,42 +96,46 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
 
 + Response 200 (application/json)
 
-        [
-            {
-                "id": 1,
-                "name": "Software Engineering",
-                "courseId": "COMP130112.01"
-                "description": "Some texts",
-                "createdAt": "2016-08-05T08:40:51.620Z",
-                "updatedAt": "2016-08-05T08:40:51.620Z",
-                "teacherId": 1,
-                "courseTagIds": [1, 2]
-            }
-        ]
+            [
+                {
+                    "id": 322908186,
+                    "name": "Software Engineering",
+                    "courseId": "COMP130112.01",
+                    "description": "Some texts",
+                    "createdAt": "2016-10-23T08:56:23.359Z",
+                    "updatedAt": "2016-10-23T08:56:23.359Z",
+                    "teacherId": 552552408,
+                    "courseTagIds": []
+                }
+            ]
 
 ### Create a New Course [POST]
 
 + Request (application/json)
 
         {
-            "name": "Compiler",
-            "courseId": "COMP130014.01"
-            "description": "Some texts",
-            "teacherId": 2,
-            "courseTagIds": [1]
+            "name": "Yan",
+            "courseId": "COMP136666.01",
+            "description": "New descriptions",
+            "teacherId": 972387844,
+            "courseTagIds": [
+                100993568
+            ]
         }
 
 + Response 200 (application/json)
 
         {
-            "id": 2,
-            "name": "Compiler",
-            "courseId": "COMP130114.01"
-            "description": "Some texts",
-            "createdAt": "2016-08-06T08:40:51.620Z",
-            "updatedAt": "2016-08-06T08:40:51.620Z",
-            "teacherId": 2,
-            "courseTagIds": [1]
+            "id": 711114060,
+            "name": "Yan",
+            "courseId": "COMP136666.01",
+            "description": "New descriptions",
+            "createdAt": "2016-10-23T09:00:21.681Z",
+            "updatedAt": "2016-10-23T09:00:21.681Z",
+            "teacherId": 972387844,
+            "courseTagIds": [
+                100993568
+            ]
         }
 
 ## Course Member [/courses/{id}]
@@ -123,27 +143,52 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
 + Parameters
     + id: (number) - ID of the Course in the form of Integer
 
+### Show a Course [GET]
+
++ Request (application/json)
+
++ Response (application/json)
+
+        {
+            "id": 711114059,
+            "name": "Compiler",
+            "courseId": "COMP130114.01",
+            "description": "Some texts",
+            "createdAt": "2016-10-23T09:02:06.311Z",
+            "updatedAt": "2016-10-23T09:02:06.311Z",
+            "teacherId": 972387844,
+            "courseTagIds": []
+        }
+
 ### Update a Course [PUT]
 
 + Request (application/json)
 
         {
-            "name": "Compiler",
-            "courseTagIds": [1, 2]
+            "name": "Yan",
+            "courseId": "COMP136666.01",
+            "description": "New descriptions",
+            "teacherId": 972387844,
+            "courseTagIds": [
+                100993568
+            ]
         }
 
 + Response 200 (application/json)
 
         {
-            "id": 2,
-            "name": "Compiler",
-            "courseId": "COMP130114.01"
-            "description": "Some texts",
-            "createdAt": "2016-08-06T08:40:51.620Z",
-            "updatedAt": "2016-08-06T08:40:51.620Z",
-            "teacherId": 2,
-            "courseTagIds": [1, 2]
+            "id": 711114059,
+            "name": "Yan",
+            "courseId": "COMP136666.01",
+            "description": "New descriptions",
+            "createdAt": "2016-10-23T09:03:07.675Z",
+            "updatedAt": "2016-10-23T09:03:08.102Z",
+            "teacherId": 972387844,
+            "courseTagIds": [
+                100993568
+            ]
         }
+
 
 ### Delete a Course [DELETE]
 
@@ -160,10 +205,19 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
 
         [
             {
-                "id": 1,
+                "id": 100993568,
+                "createdAt": "2016-10-23T09:04:28.344Z",
+                "updatedAt": "2016-10-23T09:04:28.344Z",
                 "name": "CS"
+            },
+            {
+                "id": 940813598,
+                "createdAt": "2016-10-23T09:04:28.344Z",
+                "updatedAt": "2016-10-23T09:04:28.344Z",
+                "name": "SE"
             }
         ]
+
 
 ### Create a New CourseTag [POST]
 
@@ -173,11 +227,13 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
             "name": "EE"
         }
 
-+ Response (application/json)
++ Response 200 (application/json)
 
         {
-            "id": 2,
-            "name": "EE"
+            "id": 940813599,
+            "createdAt": "2016-10-23T09:06:28.361Z",
+            "updatedAt": "2016-10-23T09:06:28.361Z",
+            "name": "ME"
         }
 
 ## Post Collection [/posts]
@@ -188,18 +244,101 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
     + userId: (number, optional) - Search posts posted by this user
     + courseId: (number, optional) - Search posts belongs to this course
 
++ Request for all posts (application/json)
+
 + Response 200 (application/json)
 
         [
             {
-                "id": 1,
+                "id": 511711953,
+                "stars": 3,
+                "title": "Middle",
+                "comment": "This is a normal course",
+                "createdAt": "2016-10-23T09:07:42.592Z",
+                "updatedAt": "2016-10-23T09:07:42.592Z",
+                "courseId": 711114059,
+                "userId": 425211171,
+                "postTagIds": [],
+            },
+            {
+                "id": 714739644,
+                "stars": 1,
+                "title": "Worst",
+                "comment": "This is the worst course ever",
+                "createdAt": "2016-10-23T09:07:42.592Z",
+                "updatedAt": "2016-10-23T09:07:42.592Z",
+                "courseId": 711114059,
+                "userId": 830138774,
+                "postTagIds": [],
+            },
+            {
+                "id": 755856977,
                 "stars": 5,
-                "comment": "Some texts",
-                "createdAt": "2016-08-05T08:40:51.620Z",
-                "updatedAt": "2016-08-05T08:40:51.620Z",
-                "courseId": 1,
-                "userId": 1,
-                "postTagIds": [1, 2]
+                "title": "Best",
+                "comment": "This is the best course ever",
+                "createdAt": "2016-10-23T09:07:42.592Z",
+                "updatedAt": "2016-10-23T09:07:42.592Z",
+                "courseId": 322908186,
+                "userId": 830138774,
+                "postTagIds": [],
+            }
+        ]
+
++ Request for query by user (application/json)
+
++ Response 200 (application/json)
+
+        [
+            {
+                "id": 714739644,
+                "stars": 1,
+                "title": "Worst",
+                "comment": "This is the worst course ever",
+                "createdAt": "2016-10-23T09:11:27.278Z",
+                "updatedAt": "2016-10-23T09:11:27.278Z",
+                "courseId": 711114059,
+                "userId": 830138774,
+                "postTagIds": []
+            },
+            {
+                "id": 755856977,
+                "stars": 5,
+                "title": "Best",
+                "comment": "This is the best course ever",
+                "createdAt": "2016-10-23T09:11:27.278Z",
+                "updatedAt": "2016-10-23T09:11:27.278Z",
+                "courseId": 322908186,
+                "userId": 830138774,
+                "postTagIds": []
+            }
+        ]
+
++ Request for query by course (application/json)
+
++ Response 200 (application/json)
+
+        [
+            {
+                "id": 511711953,
+                "stars": 3,
+                "title": "Middle",
+                "comment": "This is a normal course",
+                "createdAt": "2016-10-23T09:13:40.015Z",
+                "updatedAt": "2016-10-23T09:13:40.015Z",
+                "courseId": 711114059,
+                "userId": 425211171,
+                "postTagIds": []
+            },
+            {
+                "id": 714739644,
+                "stars": 1,
+                "title": "Worst",
+                "comment": "This is the worst course ever",
+                "createdAt": "2016-10-23T09:13:40.015Z",
+                "updatedAt": "2016-10-23T09:13:40.015Z",
+                "courseId": 711114059,
+                "userId": 830138774,
+                "postTagIds": []
             }
         ]
 
@@ -208,24 +347,30 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
 + Request (application/json)
 
         {
-            "stars": 1,
-            "comment": "Some other texts",
-            "courseId": 2,
-            "userId": 2,
-            "postTagIds": [1]
+            "stars": 3,
+            "title": "Normal",
+            "comment": "This is a normal course",
+            "courseId": 711114059,
+            "userId": 830138774,
+            "postTagIds": [
+                246612531
+            ]
         }
 
 + Response 200 (application/json)
 
         {
-            "id": 2,
-            "stars": 1,
-            "comment": "Some other texts",
-            "createdAt": "2016-08-05T08:40:51.620Z",
-            "updatedAt": "2016-08-05T08:40:51.620Z",
-            "courseId": 2,
-            "userId": 2,
-            "postTagIds": [1]
+            "id": 755856978,
+            "stars": 3,
+            "title": "Normal",
+            "comment": "This is a normal course",
+            "createdAt": "2016-10-23T09:14:09.384Z",
+            "updatedAt": "2016-10-23T09:14:09.384Z",
+            "courseId": 711114059,
+            "userId": 830138774,
+            "postTagIds": [
+                246612531
+            ]
         }
 
 ## Post Member [/posts/{id}]
@@ -233,26 +378,44 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
 + Parameters
     + id: (number) - ID of the Post in the form of Integer
 
+### Show a Post [GET]
+
++ Request (application/json)
+
++ Response (application/json)
+
+        {
+            "id": 755856977,
+            "stars": 5,
+            "title": "Best",
+            "comment": "This is the best course ever",
+            "createdAt": "2016-10-23T09:16:26.979Z",
+            "updatedAt": "2016-10-23T09:16:26.979Z",
+            "courseId": 322908186,
+            "userId": 830138774,
+            "postTagIds": []
+        }
+
 ### Update a Post [PUT]
 
 + Request (application/json)
 
         {
-            "stars": 3,
-            "comment": "New comment"
+            "stars": 3
         }
 
 + Response 200 (application/json)
 
         {
-            "id": 2,
+            "id": 755856977,
             "stars": 3,
-            "comment": "New comment",
-            "createdAt": "2016-08-05T08:40:51.620Z",
-            "updatedAt": "2016-08-05T08:40:51.620Z",
-            "courseId": 2,
-            "userId": 2,
-            "postTagIds": [1]
+            "title": "Best",
+            "comment": "This is the best course ever",
+            "createdAt": "2016-10-23T09:17:16.436Z",
+            "updatedAt": "2016-10-23T09:17:16.928Z",
+            "courseId": 322908186,
+            "userId": 830138774,
+            "postTagIds": []
         }
 
 ### Delete a Post [DELETE]
@@ -270,8 +433,16 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
 
         [
             {
-                "id": 1,
-                "name": "test"
+                "id": 36387325,
+                "name": "Bad",
+                "createdAt": "2016-10-23T09:17:53.669Z",
+                "updatedAt": "2016-10-23T09:17:53.669Z"
+            },
+            {
+                "id": 246612531,
+                "name": "Nice",
+                "createdAt": "2016-10-23T09:17:53.669Z",
+                "updatedAt": "2016-10-23T09:17:53.669Z"
             }
         ]
 
@@ -280,14 +451,16 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
 + Request (application/json)
 
         {
-            "name": "new"
+            "name": "OK"
         }
 
 + Response (application/json)
 
         {
-            "id": 2,
-            "name": "new"
+            "id": 246612532,
+            "name": "OK",
+            "createdAt": "2016-10-23T09:18:56.480Z",
+            "updatedAt": "2016-10-23T09:18:56.480Z"
         }
 
 ## Teacher Collection [/courses/teachers]
@@ -301,8 +474,16 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
 
         [
             {
-                "id": 1,
-                "name": "Liwei Sheng"
+                "id": 552552408,
+                "name": "Shen Liwei",
+                "createdAt": "2016-10-23T09:19:34.461Z",
+                "updatedAt": "2016-10-23T09:19:34.461Z"
+            },
+            {
+                "id": 972387844,
+                "name": "Yan Bo",
+                "createdAt": "2016-10-23T09:19:34.461Z",
+                "updatedAt": "2016-10-23T09:19:34.461Z"
             }
         ]
 
@@ -311,12 +492,14 @@ Try our API on a mock server at http://docs.nullhypothesis.apiary.io/#
 + Request (application/json)
 
         {
-            "name": "Wei Zhang"
+            "name": "Zhang Wei"
         }
 
 + Response (application/json)
 
         {
-            "id": 2,
-            "name": "Wei Zhang"
+            "id": 972387845,
+            "name": "Zhang Wei",
+            "createdAt": "2016-10-23T09:20:41.880Z",
+            "updatedAt": "2016-10-23T09:20:41.880Z"
         }
