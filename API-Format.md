@@ -254,35 +254,51 @@ FORMAT: 1A
                 "stars": 3,
                 "title": "Middle",
                 "comment": "This is a normal course",
-                "createdAt": "2016-10-23T09:07:42.592Z",
-                "updatedAt": "2016-10-23T09:07:42.592Z",
+                "createdAt": "2016-10-23T09:32:51.329Z",
+                "updatedAt": "2016-10-23T09:32:51.329Z",
                 "courseId": 711114059,
-                "userId": 425211171,
                 "postTagIds": [],
+                "user": {
+                    "id": 425211171,
+                    "email": "somebody@example.com",
+                    "name": "Somebody",
+                    "description": null
+                }
             },
             {
                 "id": 714739644,
                 "stars": 1,
                 "title": "Worst",
                 "comment": "This is the worst course ever",
-                "createdAt": "2016-10-23T09:07:42.592Z",
-                "updatedAt": "2016-10-23T09:07:42.592Z",
+                "createdAt": "2016-10-23T09:32:51.329Z",
+                "updatedAt": "2016-10-23T09:32:51.329Z",
                 "courseId": 711114059,
-                "userId": 830138774,
                 "postTagIds": [],
+                "user": {
+                    "id": 830138774,
+                    "email": "john@example.com",
+                    "name": "John",
+                    "description": null
+                }
             },
             {
                 "id": 755856977,
                 "stars": 5,
                 "title": "Best",
                 "comment": "This is the best course ever",
-                "createdAt": "2016-10-23T09:07:42.592Z",
-                "updatedAt": "2016-10-23T09:07:42.592Z",
+                "createdAt": "2016-10-23T09:32:51.329Z",
+                "updatedAt": "2016-10-23T09:32:51.329Z",
                 "courseId": 322908186,
-                "userId": 830138774,
                 "postTagIds": [],
+                "user": {
+                    "id": 830138774,
+                    "email": "john@example.com",
+                    "name": "John",
+                    "description": null
+                }
             }
         ]
+
 
 + Request for query by user (application/json)
 
@@ -294,24 +310,35 @@ FORMAT: 1A
                 "stars": 1,
                 "title": "Worst",
                 "comment": "This is the worst course ever",
-                "createdAt": "2016-10-23T09:11:27.278Z",
-                "updatedAt": "2016-10-23T09:11:27.278Z",
+                "createdAt": "2016-10-23T09:33:20.680Z",
+                "updatedAt": "2016-10-23T09:33:20.680Z",
                 "courseId": 711114059,
-                "userId": 830138774,
-                "postTagIds": []
+                "postTagIds": [],
+                "user": {
+                    "id": 830138774,
+                    "email": "john@example.com",
+                    "name": "John",
+                    "description": null
+                }
             },
             {
                 "id": 755856977,
                 "stars": 5,
                 "title": "Best",
                 "comment": "This is the best course ever",
-                "createdAt": "2016-10-23T09:11:27.278Z",
-                "updatedAt": "2016-10-23T09:11:27.278Z",
+                "createdAt": "2016-10-23T09:33:20.680Z",
+                "updatedAt": "2016-10-23T09:33:20.680Z",
                 "courseId": 322908186,
-                "userId": 830138774,
-                "postTagIds": []
+                "postTagIds": [],
+                "user": {
+                    "id": 830138774,
+                    "email": "john@example.com",
+                    "name": "John",
+                    "description": null
+                }
             }
         ]
+
 
 + Request for query by course (application/json)
 
@@ -323,24 +350,35 @@ FORMAT: 1A
                 "stars": 3,
                 "title": "Middle",
                 "comment": "This is a normal course",
-                "createdAt": "2016-10-23T09:13:40.015Z",
-                "updatedAt": "2016-10-23T09:13:40.015Z",
+                "createdAt": "2016-10-23T09:33:42.625Z",
+                "updatedAt": "2016-10-23T09:33:42.625Z",
                 "courseId": 711114059,
-                "userId": 425211171,
-                "postTagIds": []
+                "postTagIds": [],
+                "user": {
+                    "id": 425211171,
+                    "email": "somebody@example.com",
+                    "name": "Somebody",
+                    "description": null
+                }
             },
             {
                 "id": 714739644,
                 "stars": 1,
                 "title": "Worst",
                 "comment": "This is the worst course ever",
-                "createdAt": "2016-10-23T09:13:40.015Z",
-                "updatedAt": "2016-10-23T09:13:40.015Z",
+                "createdAt": "2016-10-23T09:33:42.625Z",
+                "updatedAt": "2016-10-23T09:33:42.625Z",
                 "courseId": 711114059,
-                "userId": 830138774,
-                "postTagIds": []
+                "postTagIds": [],
+                "user": {
+                    "id": 830138774,
+                    "email": "john@example.com",
+                    "name": "John",
+                    "description": null
+                }
             }
         ]
+
 
 ### Create a New Post [POST]
 
@@ -364,13 +402,18 @@ FORMAT: 1A
             "stars": 3,
             "title": "Normal",
             "comment": "This is a normal course",
-            "createdAt": "2016-10-23T09:14:09.384Z",
-            "updatedAt": "2016-10-23T09:14:09.384Z",
+            "createdAt": "2016-10-23T09:34:05.207Z",
+            "updatedAt": "2016-10-23T09:34:05.207Z",
             "courseId": 711114059,
-            "userId": 830138774,
             "postTagIds": [
                 246612531
-            ]
+            ],
+            "user": {
+                "id": 830138774,
+                "email": "john@example.com",
+                "name": "John",
+                "description": null
+            }
         }
 
 ## Post Member [/posts/{id}]
@@ -380,8 +423,6 @@ FORMAT: 1A
 
 ### Show a Post [GET]
 
-+ Request (application/json)
-
 + Response (application/json)
 
         {
@@ -389,11 +430,16 @@ FORMAT: 1A
             "stars": 5,
             "title": "Best",
             "comment": "This is the best course ever",
-            "createdAt": "2016-10-23T09:16:26.979Z",
-            "updatedAt": "2016-10-23T09:16:26.979Z",
+            "createdAt": "2016-10-23T09:34:33.247Z",
+            "updatedAt": "2016-10-23T09:34:33.247Z",
             "courseId": 322908186,
-            "userId": 830138774,
-            "postTagIds": []
+            "postTagIds": [],
+            "user": {
+                "id": 830138774,
+                "email": "john@example.com",
+                "name": "John",
+                "description": null
+            }
         }
 
 ### Update a Post [PUT]
@@ -411,11 +457,16 @@ FORMAT: 1A
             "stars": 3,
             "title": "Best",
             "comment": "This is the best course ever",
-            "createdAt": "2016-10-23T09:17:16.436Z",
-            "updatedAt": "2016-10-23T09:17:16.928Z",
+            "createdAt": "2016-10-23T09:34:54.237Z",
+            "updatedAt": "2016-10-23T09:34:54.651Z",
             "courseId": 322908186,
-            "userId": 830138774,
-            "postTagIds": []
+            "postTagIds": [],
+            "user": {
+                "id": 830138774,
+                "email": "john@example.com",
+                "name": "John",
+                "description": null
+            }
         }
 
 ### Delete a Post [DELETE]
